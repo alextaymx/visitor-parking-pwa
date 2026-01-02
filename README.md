@@ -1,36 +1,142 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VisitorPark - Visitor Parking Management PWA
+
+A complete visitor parking management system for condominiums built with Next.js 16, Supabase, and Tailwind CSS.
+
+## Features
+
+### For Residents
+- Create visitor parking passes with QR codes
+- Set pass validity duration
+- View parking history
+- Track pending charges for overnight parking
+
+### For Guards
+- Scan QR codes to verify passes
+- Manual license plate lookup
+- Check-in/check-out visitors
+- View currently parked vehicles
+
+### For Admins
+- Manage users (residents, guards)
+- Configure parking slots
+- Set overnight parking rates (default: RM 10)
+- View reports and analytics
+- Export data to CSV
+
+### System Features
+- PWA support (installable on mobile devices)
+- Real-time updates via Supabase
+- Role-based access control
+- Automatic overnight parking charge calculation
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Database**: Supabase (PostgreSQL)
+- **Authentication**: Supabase Auth
+- **Styling**: Tailwind CSS 4
+- **QR Code**: qrcode, html5-qrcode
+- **Forms**: React Hook Form + Zod
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- A Supabase project
+
+### 1. Clone and Install
+
+```bash
+git clone <your-repo>
+cd visitor-parking-pwa
+npm install
+```
+
+### 2. Set Up Supabase
+
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Go to **SQL Editor** and run the schema from `supabase/schema.sql`
+3. Go to **Settings > API** and copy your project URL and anon key
+
+### 3. Configure Environment Variables
+
+Create a `.env.local` file:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
+
+### 4. Create Admin User
+
+After running the schema, create an admin user:
+
+1. Go to Supabase **Authentication > Users**
+2. Click **Add user** and create a user
+3. In the SQL Editor, update their role:
+
+```sql
+UPDATE profiles 
+SET role = 'admin' 
+WHERE email = 'admin@example.com';
+```
+
+### 5. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Default Settings
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The system comes with these default settings (configurable by admin):
 
-## Learn More
+- **Overnight Parking Rate**: RM 10.00
+- **Overnight Hours**: 12:00 AM - 6:00 AM
+- **Max Pass Duration**: 7 days
 
-To learn more about Next.js, take a look at the following resources:
+## User Roles
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Role | Description |
+|------|-------------|
+| Admin | Full system access, user management, settings |
+| Resident | Create passes, view own history and charges |
+| Guard | Verify passes, check-in/out visitors |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── (auth)/           # Login/Register pages
+│   ├── (dashboard)/
+│   │   ├── admin/        # Admin pages
+│   │   ├── guard/        # Guard pages
+│   │   └── resident/     # Resident pages
+│   └── layout.tsx
+├── components/
+│   ├── layout/           # Sidebar, Header, etc.
+│   ├── passes/           # Pass components
+│   ├── scanner/          # QR scanner
+│   └── ui/               # Base UI components
+├── contexts/
+│   └── AuthContext.tsx   # Authentication context
+├── hooks/                # Custom React hooks
+├── lib/                  # Utilities and clients
+└── types/                # TypeScript types
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## PWA Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app can be installed as a PWA:
+
+1. Open the app in Chrome/Edge
+2. Click the install icon in the address bar
+3. Or use "Add to Home Screen" on mobile
+
+## License
+
+MIT
